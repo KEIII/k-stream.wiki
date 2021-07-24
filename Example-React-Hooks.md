@@ -18,7 +18,7 @@ export const useStream = <T>(stream: Stream<T>): T | null => {
 };
 ```
 
-useSubject.ts
+useBehaviourSubject.ts
 ```typescript
 import { BehaviourSubject } from '@keiii/k-stream';
 import { Reducer, useLayoutEffect, useReducer } from 'react';
