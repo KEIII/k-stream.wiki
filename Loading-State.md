@@ -19,7 +19,7 @@ export type LoadingState<T> = {
   response: Option<T>;
 };
 
-const initialState = {
+const initialState: LoadingState<never> = {
   loading: false,
   response: none,
 };
@@ -27,14 +27,14 @@ const initialState = {
 const reduceState = <A>(
   currentState: LoadingState<A>,
   patchState: Partial<LoadingState<A>>,
-) => {
+): LoadingState<A> => {
   return {
     ...currentState,
     ...patchState,
   };
 };
 
-const loadingTrue = ksOf({ loading: true });
+const loadingTrue = ksOf({ loading: true } as const);
 
 const loadedResponse = <A>(b: A): LoadingState<A> => {
   return {
@@ -54,8 +54,8 @@ export const ksLoading = <A, B>(
       .pipe(
         ksSwitch(a => {
           return ksConcat(
-            loadingTrue,
-            project(a).pipe(ksMap(loadedResponse)),
+            loadingTrue, // set the loading indicator as "true" before loading
+            project(a).pipe(ksMap(loadedResponse)), // and concatenate with response
           );
         }),
       )
