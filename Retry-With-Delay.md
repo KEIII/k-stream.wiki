@@ -1,3 +1,5 @@
+Perform some action regulary with specific delay between.
+
 ksRetryWithDelay.ts
 
 ```typescript
