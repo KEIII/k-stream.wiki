@@ -1,3 +1,5 @@
+ksRepeatWithDelay.ts
+
 ```typescript
 import { ksDelay, ksRepeatWhen, Transformer } from '@keiii/k-stream';
 
