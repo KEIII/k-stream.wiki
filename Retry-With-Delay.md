@@ -1,5 +1,3 @@
-Perform some action regulary with specific delay between.
-
 ksRetryWithDelay.ts
 
 ```typescript
@@ -16,13 +14,16 @@ import {
 type RetryWithDelayCfg =
   | {
       stopWhen?: (attempt: number) => boolean;
-      timeScale?: (attempt: number) => number;
+      delay?: (attempt: number) => number;
     }
   | undefined;
 
+/**
+ * Retry some action regulary with specific delay between.
+ */
 export const ksRetryWithDelay = <E, A>({
   stopWhen = (n: number) => n > 3,
-  timeScale = (n: number) => n * 1_000,
+  delay = (n: number) => n * 1_000,
 }: RetryWithDelayCfg = {}) => {
   let attempt = 0;
   return ksRetryWhen<E, A>(errors =>
@@ -32,7 +33,7 @@ export const ksRetryWithDelay = <E, A>({
           ? // stop retry
             ksOf(some(error))
           : // retry with delay
-            ksTimeout(timeScale(attempt)).pipe(ksMapTo(none));
+            ksTimeout(delay(attempt)).pipe(ksMapTo(none));
       }),
     ),
   );
