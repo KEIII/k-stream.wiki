@@ -1,6 +1,16 @@
 ksRetryWithDelay.ts
 
 ```typescript
+import {
+  ksMapTo,
+  ksOf,
+  ksRetryWhen,
+  ksSwitch,
+  ksTimeout,
+  none,
+  some,
+} from '@keiii/k-stream';
+
 type RetryWithDelayCfg =
   | {
       stopWhen?: (attempt: number) => boolean;
