@@ -19,7 +19,7 @@ type RetryWithDelayCfg =
   | undefined;
 
 /**
- * Retry some action regulary with specific delay between.
+ * Retry some action regularly with specific delay between.
  */
 export const ksRetryWithDelay = <E, A>({
   stopWhen = (n: number) => n > 3,
