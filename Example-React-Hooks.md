@@ -1,3 +1,5 @@
+https://codesandbox.io/s/elastic-lederberg-wwymc
+
 useStream.ts
 ```typescript
 import { Stream } from '@keiii/k-stream';
