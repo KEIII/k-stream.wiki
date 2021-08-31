@@ -2,14 +2,14 @@ ksLoading.ts
 
 ```typescript
 import {
+  Option,
+  Stream,
+  Transformer,
   ksConcat,
   ksMap,
   ksOf,
   ksScan,
   ksSwitch,
-  Stream,
-  Transformer,
-  Option,
   none,
   some,
 } from '@keiii/k-stream';
@@ -24,7 +24,7 @@ const initialState: LoadingState<never> = {
   response: none,
 };
 
-const reduceState = <A>(
+const patch = <A>(
   currentState: LoadingState<A>,
   patchState: Partial<LoadingState<A>>,
 ): LoadingState<A> => {
@@ -60,10 +60,7 @@ export const ksLoading = <A, B>(
         }),
       )
       .pipe(
-        ksScan<Partial<LoadingState<B>>, LoadingState<B>>(
-          reduceState,
-          initialState,
-        ),
+        ksScan<Partial<LoadingState<B>>, LoadingState<B>>(patch, initialState),
       );
   };
 };
