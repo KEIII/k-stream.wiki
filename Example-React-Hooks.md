@@ -8,11 +8,11 @@ import { Reducer, useLayoutEffect, useReducer } from 'react';
 export const useStream = <T>(stream: Stream<T>): T | null => {
   const [value, next] = useReducer<Reducer<T | null, T | null>>(
     (_, action) => action,
-    stream.lastValue ?? null,
+    stream._unsafeLastValue ?? null,
   );
 
   useLayoutEffect(() => {
-    next(stream.lastValue ?? null); // observable value may change beetween render and value commit
+    next(stream._unsafeLastValue ?? null); // observable value may change between render and value commit
     return stream.subscribe({ next }).unsubscribe;
   }, [stream]);
 
