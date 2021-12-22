@@ -1,3 +1,5 @@
+https://codesandbox.io/s/ksrepeatwithdelay-7khd5
+
 ksRepeatWithDelay.ts
 
 ```typescript
