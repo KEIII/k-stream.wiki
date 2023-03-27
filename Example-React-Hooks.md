@@ -1,4 +1,19 @@
-https://codesandbox.io/s/elastic-lederberg-wwymc
+# React 18 
+
+[Codesandbox Demo](https://codesandbox.io/s/k-stream-usesyncexternalstore-7rplzl?file=/src/App.tsx)
+
+React 18 introduced new hook [useSyncExternalStore](https://react.dev/reference/react/useSyncExternalStore) for external stores:
+
+```typescript
+const value = useSyncExternalStore(
+  (next) => stream.subscribe({ next }).unsubscribe,
+  stream.snapshot
+);
+```
+
+# React 17
+
+[Codesandbox Demo](https://codesandbox.io/s/elastic-lederberg-wwymc)
 
 useStream.ts
 ```typescript
