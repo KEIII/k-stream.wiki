@@ -4,7 +4,7 @@ ksLoading.ts
 import {
   Option,
   Stream,
-  Transformer,
+  PipeableOperator,
   ksConcat,
   ksMap,
   ksOf,
@@ -48,7 +48,7 @@ const loadedResponse = <A>(b: A): LoadingState<A> => {
  */
 export const ksLoading = <A, B>(
   project: (a: A) => Stream<B>,
-): Transformer<A, LoadingState<B>> => {
+): PipeableOperator<A, LoadingState<B>> => {
   return stream => {
     return stream
       .pipe(
