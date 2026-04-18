@@ -5,10 +5,14 @@
 React 18 introduced new hook [useSyncExternalStore](https://react.dev/reference/react/useSyncExternalStore) for external stores:
 
 ```typescript
-const value = useSyncExternalStore(
-  (next) => stream.subscribe({ next }).unsubscribe,
-  stream.snapshot
-);
+function useStream<T>(stream: Stream<T>): T | null {
+  const getSnapshot = useCallback(() => stream.snapshot() ?? null, [stream]);
+  return useSyncExternalStore(
+    useCallback((next) => stream.subscribe({ next }).unsubscribe, [stream]),
+    getSnapshot,
+    getSnapshot
+  );
+}
 ```
 
 # React 17
