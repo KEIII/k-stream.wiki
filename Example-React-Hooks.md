@@ -3,7 +3,9 @@
 React 18 introduced new hook [useSyncExternalStore](https://react.dev/reference/react/useSyncExternalStore) for external stores:
 
 ```typescript
-function useStream<T>(stream: Stream<T>): T | null {
+export function useStream<T>(stream: BehaviourSubject<T>): T;
+export function useStream<T>(stream: Stream<T>): T | null;
+export function useStream<T>(stream: Stream<T>): T | null {
   const getSnapshot = useCallback(() => stream.snapshot() ?? null, [stream]);
   return useSyncExternalStore(
     useCallback((next) => stream.subscribe({ next }).unsubscribe, [stream]),
