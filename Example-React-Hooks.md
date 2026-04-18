@@ -1,6 +1,4 @@
-# React 18 
-
-[Codesandbox Demo](https://codesandbox.io/s/k-stream-usesyncexternalstore-7rplzl?file=/src/App.tsx)
+# React 18+
 
 React 18 introduced new hook [useSyncExternalStore](https://react.dev/reference/react/useSyncExternalStore) for external stores:
 
@@ -17,41 +15,20 @@ function useStream<T>(stream: Stream<T>): T | null {
 
 # React 17
 
-[Codesandbox Demo](https://codesandbox.io/s/elastic-lederberg-wwymc)
-
-useStream.ts
 ```typescript
-import { Stream } from '@keiii/k-stream';
-import { Reducer, useLayoutEffect, useReducer } from 'react';
-
-export const useStream = <T>(stream: Stream<T>): T | null => {
-  const [value, next] = useReducer<Reducer<T | null, T | null>>(
+export function useStream<T>(stream: BehaviourSubject<T>): T;
+export function useStream<T>(stream: Stream<T>): T | null;
+export function useStream<T>(stream: Stream<T>): T | null {
+  const [value, next] = useReducer(
     (_, action) => action,
-    stream._unsafeLastValue() ?? null,
+    stream.snapshot() ?? null
   );
 
   useLayoutEffect(() => {
-    next(stream._unsafeLastValue() ?? null); // observable value may change between render and value commit
+    next(stream.snapshot() ?? null); // observable value may change between render and value commit
     return stream.subscribe({ next }).unsubscribe;
-  }, [stream]);
+  }, [stream, next]);
 
   return value;
-};
-```
-
-useBehaviourSubject.ts
-```typescript
-import { BehaviourSubject } from '@keiii/k-stream';
-import { Reducer, useLayoutEffect, useReducer } from 'react';
-
-export const useBehaviourSubject = <T>(s: BehaviourSubject<T>): T => {
-  const [value, next] = useReducer<Reducer<T, T>>(
-    (_, action) => action,
-    s.getValue(),
-  );
-
-  useLayoutEffect(() => s.subscribe({ next }).unsubscribe, [s]);
-
-  return value;
-};
+}
 ```
