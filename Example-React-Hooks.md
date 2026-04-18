@@ -6,11 +6,28 @@ React 18 introduced new hook [useSyncExternalStore](https://react.dev/reference/
 export function useStream<T>(stream: BehaviourSubject<T>): T;
 export function useStream<T>(stream: Stream<T>): T | null;
 export function useStream<T>(stream: Stream<T>): T | null {
-  const getSnapshot = useCallback(() => stream.snapshot() ?? null, [stream]);
+  const valueRef = useRef<T>(stream.snapshot());
+  const streamRef = useRef(stream);
+
+  // Handle dynamic stream replacement: sync refs during render (avoids tearing in Concurrent Mode)
+  if (streamRef.current !== stream) {
+    streamRef.current = stream;
+    valueRef.current = stream.snapshot();
+  }
+
   return useSyncExternalStore(
-    useCallback((next) => stream.subscribe({ next }).unsubscribe, [stream]),
-    getSnapshot,
-    getSnapshot
+    useCallback(
+      (onStoreChange: () => void) =>
+        stream.subscribe({
+          next: (value) => {
+            valueRef.current = value;
+            onStoreChange();
+          },
+        }).unsubscribe,
+      [stream]
+    ),
+    () => valueRef.current,
+    stream.snapshot
   );
 }
 ```
@@ -23,11 +40,11 @@ export function useStream<T>(stream: Stream<T>): T | null;
 export function useStream<T>(stream: Stream<T>): T | null {
   const [value, next] = useReducer(
     (_, action) => action,
-    stream.snapshot() ?? null
+    stream.snapshot()
   );
 
   useLayoutEffect(() => {
-    next(stream.snapshot() ?? null); // observable value may change between render and value commit
+    next(stream.snapshot()); // observable value may change between render and value commit
     return stream.subscribe({ next }).unsubscribe;
   }, [stream, next]);
 
